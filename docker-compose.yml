@@ -1,0 +1,17 @@
+# PostgreSQL only - Node runs on host machine
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: task-system-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: taskuser
+      POSTGRES_PASSWORD: taskpass
+      POSTGRES_DB: taskdb
+    ports:
+      - "6543:5432"
+    volumes:
+      - taskdb_data:/var/lib/postgresql/data
+
+volumes:
+  taskdb_data:

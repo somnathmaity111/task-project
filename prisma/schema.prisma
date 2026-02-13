@@ -1,0 +1,35 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Node {
+  id         String   @id @default(cuid())
+  nodeId     String   @unique
+  name       String?
+  apiKeyHash String?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+model Task {
+  id               String    @id @default(cuid())
+  taskId           String    @unique
+  taskType         String
+  taskDetails      Json      @default("{}")
+  assignedNodeId   String
+  status           String
+  version          Int       @default(0)
+  startedAt        DateTime?
+  completedAt      DateTime?
+  timeoutAt        DateTime?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  @@index([assignedNodeId, status])
+  @@index([status, timeoutAt])
+}
